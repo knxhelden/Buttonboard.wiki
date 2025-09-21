@@ -1,18 +1,18 @@
-# Szenen-Dokumentation
+# Scenes 🎬
 
-Dieses Dokument beschreibt, wie Szenen für das Buttonboard definiert werden.  
-Szenen werden als **JSON-Dateien** im Verzeichnis `/opt/buttonboard/scenes/` abgelegt.  
-Jede Datei entspricht **genau einer Szene**.
+Scenes define **what happens when** inside Buttonboard.  
+They are stored as **JSON files** inside the directory `/opt/buttonboard/scenes/`.  
+Each file represents **exactly one scene**.
 
 ---
 
-## 📄 Aufbau einer Szene
+## 📄 Scene Structure
 
-Beispiel:
+Example:
 
 ```json
 {
-  "name": "Basis Szene 1",
+  "name": "Basic Scene 1",
   "version": 1,
   "steps": [
     {
@@ -20,7 +20,7 @@ Beispiel:
       "atMs": 0,
       "action": "audio.play",
       "args": {
-        "url": "http://192.168.20.28:9000/music/35402/download/Szene1.MP3",
+        "url": "http://192.168.20.28:9000/music/35402/download/scene1.mp3",
         "player": "Player1"
       }
     },
@@ -36,91 +36,44 @@ Beispiel:
 }
 ```
 
-### Felder
-- **name** – frei wählbarer Anzeigename der Szene  
-- **version** – interne Versionsnummer (optional, nur Info)  
-- **steps** – Liste von Schritten, die nacheinander ausgeführt werden  
+---
 
-### Step-Felder
-- **name** – frei wählbarer Anzeigename für den Schritt  
-- **atMs** – Zeitpunkt in Millisekunden nach Start der Szene  
-- **action** – auszuführender Befehl (siehe unten)  
-- **args** – Parameter für die Aktion (abhängig von `action`)  
-- **onError** – Verhalten bei Fehlern (`continue` = weitermachen, `abort` = Szene beenden)
+## 🧩 Fields
+
+### Scene Fields
+- **`name`** *(string, required)* – display name of the scene  
+- **`version`** *(int, optional)* – internal version number (informational only)  
+- **`steps`** *(array, required)* – list of steps executed sequentially  
+
+### Step Fields
+- **`name`** *(string, required)* – display name of the step  
+- **`atMs`** *(int, required)* – timestamp in milliseconds after the scene starts  
+- **`action`** *(string, required)* – the command to execute (see [Actions](Actions.md))  
+- **`args`** *(object, optional)* – parameters for the action  
+- **`onError`** *(string, optional, default=`abort`)* – behavior if the step fails  
+  - `continue` → continue with next step  
+  - `abort` → stop the scene immediately  
 
 ---
 
-## ⚡️ Verfügbare Actions
+## ⚡ Examples
 
-### Audio
-- **`audio.play`**
-  - Startet eine Audio-Wiedergabe über OpenHAB
-  - **args**:
-    - `url` *(string, required)*: URL zur MP3-Datei
-    - `player` *(string, optional, default=`Player1`)*: Ziel-Player  
-
-### Video
-- **`video.next`**
-  - Springt zum nächsten Element im VLC-Player
-  - **args**:  
-    - `player` *(string, required)*  
-
-- **`video.pause`**
-  - Pausiert die Wiedergabe im VLC-Player
-  - **args**:  
-    - `player` *(string, required)*  
-
-### GPIO
-- **`gpio.on`**
-  - Schaltet eine LED ein
-  - **args**:  
-    - `pin` *(string, required)*: Name eines LED-Pins (z. B. `ButtonTopCenter`, `ButtonBottomLeft`)  
-
-- **`gpio.off`**
-  - Schaltet eine LED aus
-  - **args**:  
-    - `pin` *(string, required)*  
-
-- **`gpio.blink`**
-  - Lässt LEDs mehrfach blinken
-  - **args**:  
-    - `count` *(int, optional, default=5)*: Anzahl der Wiederholungen  
-    - `intervalMs` *(int, optional, default=100)*: Zeit zwischen An/Aus  
-
-### MQTT
-- **`mqtt.pub`**
-  - Sendet eine MQTT-Nachricht
-  - **args**:  
-    - `topic` *(string, required)*: MQTT-Topic  
-    - `payload` *(string, optional, default=`ON`)*: Nachricht  
-
----
-
-## ✅ Best Practices
-- Pro Szene eine Datei (`scene1.json`, `scene2.json` …).  
-- Zeitangaben (`atMs`) immer **ab Szenenstart**.  
-- Nutze **sprechende Namen** für Steps und Szenen.  
-- Teste Szenen einzeln – Fehler in einer Datei blockieren nicht das ganze System, werden aber im Log angezeigt.  
-- Nutze `onError: continue`, wenn die Szene auch bei Fehlern weiterlaufen soll.  
-
----
-
-## 📌 Beispiel: Lichteffekt mit Musik
+### Example 1: Audio + Light
 ```json
 {
-  "name": "Lichtshow",
+  "name": "Lightshow",
   "version": 1,
   "steps": [
     {
-      "name": "Start Musik",
+      "name": "Play Music",
       "atMs": 0,
       "action": "audio.play",
       "args": {
-        "url": "http://.../musik.mp3"
+        "url": "http://.../music.mp3"
       }
     },
     {
-      "name": "Blinken",
+      "name": "Blink Effect",
       "atMs": 2000,
       "action": "gpio.blink",
       "args": {
@@ -131,3 +84,18 @@ Beispiel:
   ]
 }
 ```
+
+---
+
+## ✅ Best Practices
+- **One file per scene** (`scene1.json`, `scene2.json`, …).  
+- **Time (`atMs`) is always relative** to the start of the scene.  
+- Use **meaningful names** for both scenes and steps.  
+- Test each scene individually – errors in one file will not block others but will be logged.  
+- Use `onError: continue` if a scene should keep running even when a step fails.  
+
+---
+
+## 📌 Next Steps
+- Learn about available commands → [Actions Reference](Actions.md)  
+- Configure environment → [Configuration](Configuration.md)  
