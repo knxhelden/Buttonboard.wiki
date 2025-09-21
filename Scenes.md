@@ -43,7 +43,7 @@ Beispiel:
 
 ### Step-Felder
 - **name** – frei wählbarer Anzeigename für den Schritt  
-- **atMs / startAtMs** – Zeitpunkt in Millisekunden nach Start der Szene  
+- **atMs** – Zeitpunkt in Millisekunden nach Start der Szene  
 - **action** – auszuführender Befehl (siehe unten)  
 - **args** – Parameter für die Aktion (abhängig von `action`)  
 - **onError** – Verhalten bei Fehlern (`continue` = weitermachen, `abort` = Szene beenden)
