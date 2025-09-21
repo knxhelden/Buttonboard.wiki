@@ -20,7 +20,7 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
 ```
 **Arguments:**
 - `url` *(string, required)* – URL to an MP3 file  
-- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB.Audio.Players` section.
+- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB→Audio→Players` section.
 
 ---
 
@@ -35,7 +35,7 @@ Skips to the next item in a VLC playlist.
 }
 ```
 **Arguments:**
-- `player` *(string, required)* – target VLC player  
+- `player` *(string, required)* – target VLC player. The player names are defined in **`appsettings.json`** in the `VLC` section.
 
 ---
 
