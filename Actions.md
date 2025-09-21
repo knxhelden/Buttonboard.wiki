@@ -20,7 +20,7 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
 ```
 **Arguments:**
 - `url` *(string, required)* – URL to an MP3 file  
-- `player` *(string, optional, default=`Player1`)* – target audio player  
+- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB.Audio.Players` section.
 
 ---
 
