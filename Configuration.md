@@ -18,7 +18,7 @@ General runtime options.
 ```json
 "Application": {
   "TestOperation": false,
-  "ScenesFolder": "/opt/buttonboard/assets"
+  "ScenarioAssetsForder": "/opt/buttonboard/assets"
 }
 ```
 - **`TestOperation`** *(bool)* – if `true`, runs in simulation mode without triggering real hardware.  
