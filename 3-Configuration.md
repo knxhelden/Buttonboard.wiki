@@ -18,11 +18,11 @@ General runtime options.
 ```json
 "Application": {
   "TestOperation": false,
-  "ScenesFolder": "/opt/buttonboard/scenes"
+  "ScenesFolder": "/opt/buttonboard/assets"
 }
 ```
 - **`TestOperation`** *(bool)* – if `true`, runs in simulation mode without triggering real hardware.  
-- **`ScenesFolder`** *(string)* – path to the folder containing your scene JSON files.  
+- **`ScenarioAssetsForder`** *(string)* – path to the folder containing your scenario asset JSON files.  
 
 ---
 
@@ -86,29 +86,7 @@ Configuration for MQTT messaging.
   "Password": "secret"
 }
 ```
-- **`Host`** *(string, required)* – MQTT broker host.  
-- **`Port`** *(int, optional, default=1883)* – MQTT broker port.  
-- **`Username`** *(string, optional)* – authentication username.  
-- **`Password`** *(string, optional)* – authentication password.  
-
----
-
-## ✅ Example: Minimal Configuration
-```json
-{
-  "Application": {
-    "TestOperation": false,
-    "ScenesFolder": "/opt/buttonboard/scenes"
-  },
-  "OpenHAB": {
-    "BaseUri": "http://localhost:8080"
-  }
-}
-```
-
----
-
-## 📌 Tips
-- Always verify the **paths** (especially `ScenesFolder`) before starting.  
-- Keep credentials (e.g., MQTT, VLC) in a **secure location** if you share configs.  
-- Use **logical names** (e.g., `Player1`, `VLC1`) consistently in both config and scenes.  
+- **`Host`** *(string, required)* – MQTT broker host.
+- **`Port`** *(int, optional, default=1883)* – MQTT broker port.
+- **`Username`** *(string, optional)* – authentication username.
+- **`Password`** *(string, optional)* – authentication password.
