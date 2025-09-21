@@ -8,7 +8,7 @@ They are referenced in each scene step with the **`action`** property.
 ## 🎵 Audio Actions
 
 ### `audio.play`
-Starts audio playback via OpenHAB.
+Starts audio playback from a squeezebox player controlled via OpenHAB.
 ```json
 {
   "action": "audio.play",
@@ -113,10 +113,3 @@ Publishes a message to an MQTT broker.
 **Arguments:**
 - `topic` *(string, required)* – MQTT topic  
 - `payload` *(string, optional, default=`ON`)* – message content  
-
----
-
-## ✅ Notes
-- Actions are case-insensitive (`gpio.on` = `GPIO.ON`).  
-- Each action may log errors if required fields are missing.  
-- Combine actions with **timing** (`atMs`) to synchronize effects.  
