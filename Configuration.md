@@ -11,18 +11,46 @@ You can edit this file to adjust your environment.
 
 ---
 
+## 🚦 Runtime Modes (Real vs. Simulated)
+
+Buttonboard can run against **real hardware/services** or in a **fully simulated** mode.
+
+### Switch:
+
+```json
+"Application": {
+  "OperationMode": "Simulated"
+}
+```
+- `Real` → real implementations (OpenHAB/VLC/MQTT/GPIO)
+- `Simulated` → mock/simulated implementations (e.g., `VlcPlayerClientMock`) so scenes run without devices
+
+### DI example (from Program.cs):
+
+```csharp
+services.AddByMode<IVlcPlayerClient, VlcPlayerClient, VlcPlayerClientMock>(sp =>
+{
+    var app = sp.GetRequiredService<ISettingsProvider>().Application;
+    return app.OperationMode == OperationMode.Simulated;
+});
+```
+
+---
+
 ## 🔑 Main Sections
 
 ### `Application`
 General runtime options.
 ```json
 "Application": {
+  "OperationMode": "Real",
   "TestOperation": false,
-  "ScenarioAssetsForder": "/opt/buttonboard/assets"
+  "ScenarioAssetsForder": "assets"
 }
 ```
+- **`OperationMode`** *(Real | Simulated)* – choose real devices or mocks.
 - **`TestOperation`** *(bool)* – if `true`, runs in simulation mode without triggering real hardware.  
-- **`ScenarioAssetsForder`** *(string)* – path to the folder containing your scenario asset JSON files.  
+- **`ScenarioAssetsFolder`** *(string)* – path to the folder containing your scenario asset JSON files.  
 
 ---
 
