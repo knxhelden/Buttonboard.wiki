@@ -23,7 +23,7 @@ Buttonboard can run against **real hardware/services** or in a **fully simulated
 }
 ```
 - `Real` → real implementations (OpenHAB/VLC/MQTT/GPIO)
-- `Simulated` → mock/simulated implementations (e.g., `VlcPlayerClientMock`) so scenes run without devices
+- `Simulated` → mock/simulated implementations (e.g., `VlcPlayerClientMock`) so scenario run without devices
 
 ### DI example (from Program.cs):
 
@@ -45,11 +45,15 @@ General runtime options.
 "Application": {
   "OperationMode": "Real",
   "TestOperation": false,
-  "ScenarioAssetsForder": "assets"
+  "ScenarioAssetsFolder": "assets"
 }
 ```
 - **`OperationMode`** *(Real | Simulated)* – choose real devices or mocks.
-- **`TestOperation`** *(bool)* – if `true`, runs in simulation mode without triggering real hardware.  
+- **`TestOperation`** *(bool)* – if `true`, disables stage progression inside `ScenarioRuntime`.
+  - Normal mode: Buttons 1→4 must be pressed in the exact order; each scene unlocks the next.
+  - TestOperation=true: Order is ignored. Any button press immediately triggers its scene (as long as no other scene is running).
+  - Useful for: **testing hardware**, **debugging scenes**, or **demo setups** without being forced through the sequence.
+
 - **`ScenarioAssetsFolder`** *(string)* – path to the folder containing your scenario asset JSON files.  
 
 ---
