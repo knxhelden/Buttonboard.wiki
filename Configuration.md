@@ -44,14 +44,14 @@ General runtime options.
 ```json
 "Application": {
   "OperationMode": "Real",
-  "TestOperation": false,
+  "DisableSceneOrder": false,
   "ScenarioAssetsFolder": "assets"
 }
 ```
 - **`OperationMode`** *(Real | Simulated)* – choose real devices or mocks.
-- **`TestOperation`** *(bool)* – if `true`, disables stage progression inside `ScenarioRuntime`.
+- **`DisableSceneOrder`** *(bool)* – if `true`, disables stage progression inside `ScenarioRuntime`.
   - Normal mode: Buttons 1→4 must be pressed in the exact order; each scene unlocks the next.
-  - TestOperation=true: Order is ignored. Any button press immediately triggers its scene (as long as no other scene is running).
+  - DisableSceneOrder=true: Order is ignored. Any button press immediately triggers its scene (as long as no other scene is running).
   - Useful for: **testing hardware**, **debugging scenes**, or **demo setups** without being forced through the sequence.
 
 - **`ScenarioAssetsFolder`** *(string)* – path to the folder containing your scenario asset JSON files.  
