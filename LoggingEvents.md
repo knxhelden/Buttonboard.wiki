@@ -1,7 +1,6 @@
 # 📑 Logging Events
 
-Buttonboard uses **strongly typed `EventId`s** for structured logging.  
-All central IDs are defined in the static class [`LogEvents`](../BSolutions.Buttonboard.Services/Logging/LogEvents.cs).  
+Buttonboard uses **strongly typed `EventId's** for structured logging.  
 
 This approach provides:
 - **Consistency**: the same IDs and names across all services  
@@ -52,14 +51,3 @@ info: BSolutions.Buttonboard.Services.Runtimes.ScenarioAssetsLoader[2000]
 ```
 
 👉 Advantage: the `2000` (AssetLoaded) ID is clearly visible and easy to filter.
-
----
-
-## ✅ Best Practices
-- **Always use `LogEvents`** instead of ad-hoc `EventId`s  
-- **Add contextual messages** with parameters (avoid static strings only)  
-- **Respect severity levels** (`LogInformation`, `LogWarning`, `LogError`, `LogCritical`)  
-- **Add new IDs in dedicated 100-blocks** for new functional domains  
-- **Keep this documentation updated** when new IDs are introduced  
-
----
