@@ -8,9 +8,9 @@ It allows you to orchestrate **audio, video, lights (GPIO/LEDs), and MQTT device
 ## 📖 What you will find here
 
 - **[Configuration](Configuration.md)** – explanation of `appsettings.json` and runtime options.  
-- **[Scenes](Scenes.md)** – how to define and structure scenes.  
+- **[Scenarios](Scenarios.md)** – how to define and structure scenarios.  
 - **[Actions](Actions.md)** – detailed documentation of all available commands (`audio`, `video`, `gpio`, `mqtt`).  
-- **[Development](Development.md)** – contributor guidelines and how to extend Buttonboard.  
+- **[Logging Events](LogEvents.md)** – structured logging with predefined `EventId`s for consistent and filterable logs.
 
 ---
 
