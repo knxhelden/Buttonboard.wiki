@@ -3,8 +3,10 @@
 Scenarios define **what happens when** inside Buttonboard.  
 They are stored as **JSON files** inside the directory `/opt/buttonboard/assets/`.  
 There are two types of files:
-- **Scene files** (`scene*.json`) → define a single sequence of timed steps  
-- **Setup file** (`setup.json`) → define multiple steps to setup a scenario  
+- **Scene files** (`scene1.json`, `scene2.json`, `scene3.json`, `scene4.json`) → define a single sequence of timed steps  
+- **Setup file** (`setup.json`) → define multiple steps to setup a scenario
+
+***File names can be customized in the `appsettings.json`.***
 
 ---
 
