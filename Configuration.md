@@ -108,7 +108,8 @@ Configuration of VLC video players.
 
 ---
 
-### `MQTT` (optional)
+### `MQTT`
+
 Configuration for MQTT messaging.
 ```json
 "MQTT": {
@@ -122,3 +123,22 @@ Configuration for MQTT messaging.
 - **`Port`** *(int, optional, default=1883)* – MQTT broker port.
 - **`Username`** *(string, optional)* – authentication username.
 - **`Password`** *(string, optional)* – authentication password.
+
+#### Device Reset
+
+Each MQTT device can define a reset payload that is automatically sent when the application starts or when a scenario finishes running.
+
+```json
+"Devices": [
+  {
+    "Name": "Fog Machine 1",
+    "Topic": "cmnd/bremus/entertainment/fogmachine1/POWER",
+    "Reset": "OFF"
+  }
+]
+```
+
+- **`Topic`** – MQTT command topic (e.g. Tasmota **`cmnd/.../POWER`**).
+- **`Reset`** – payload sent during startup or reset (e.g. **`OFF`** to ensure all devices start in a safe state).
+
+This ensures all MQTT-controlled devices return to a defined state before any scene execution begins or a scenario was aborted.
