@@ -59,11 +59,11 @@ Turns an LED **on**.
 ```json
 {
   "action": "gpio.on",
-  "args": { "pin": "ButtonTopCenter" }
+  "args": { "led": "ButtonTopCenter" }
 }
 ```
 **Arguments:**
-- `pin` *(string, required)* – logical LED pin name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
+- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
 ---
 
@@ -72,11 +72,11 @@ Turns an LED **off**.
 ```json
 {
   "action": "gpio.off",
-  "args": { "pin": "ButtonBottomLeft" }
+  "args": { "led": "ButtonBottomLeft" }
 }
 ```
 **Arguments:**
-- `pin` *(string, required)*  
+- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
 ---
 
@@ -94,6 +94,28 @@ Makes an LED blink multiple times.
 **Arguments:**
 - `count` *(int, optional, default=5)* – number of repetitions  
 - `intervalMs` *(int, optional, default=100)* – interval between on/off in ms  
+
+---
+
+### 💡 Available LED ID's
+
+| Logical Name           | GPIO Pin | Group       | Description                    |
+| ---------------------- | -------- | ----------- | ------------------------------ |
+| **ProcessRed1**        | 23       | Process     | Left red indicator             |
+| **ProcessRed2**        | 22       | Process     | Center red indicator           |
+| **ProcessRed3**        | 12       | Process     | Right red indicator            |
+| **ProcessYellow1**     | 20       | Process     | Left yellow indicator          |
+| **ProcessYellow2**     | 19       | Process     | Center yellow indicator        |
+| **ProcessYellow3**     | 24       | Process     | Right yellow indicator         |
+| **ProcessGreen1**      | 25       | Process     | Left green indicator           |
+| **ProcessGreen2**      | 5        | Process     | Center green indicator         |
+| **ProcessGreen3**      | 6        | Process     | Right green indicator          |
+| **ButtonTopCenter**    | 16       | Button LEDs | Top button backlight           |
+| **ButtonBottomLeft**   | 9        | Button LEDs | Bottom left button backlight   |
+| **ButtonBottomCenter** | 26       | Button LEDs | Bottom center button backlight |
+| **ButtonBottomRight**  | 10       | Button LEDs | Bottom right button backlight  |
+| **SystemYellow**       | 17       | System      | System warning indicator       |
+| **SystemGreen**        | 18       | System      | System OK indicator            |
 
 ---
 
