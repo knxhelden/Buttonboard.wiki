@@ -11,6 +11,8 @@ They are referenced in each scene step with the **`action`** property.
 Starts audio playback from a squeezebox player controlled via OpenHAB.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "audio.play",
   "args": {
     "url": "http://.../file.mp3",
@@ -30,6 +32,8 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
 Skips to the next item in a VLC playlist.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "video.next",
   "args": { "player": "VLC1" }
 }
@@ -43,6 +47,8 @@ Skips to the next item in a VLC playlist.
 Pauses playback on a VLC player.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "video.pause",
   "args": { "player": "VLC1" }
 }
@@ -80,6 +86,8 @@ Pauses playback on a VLC player.
 Turns an LED **on**.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "gpio.on",
   "args": { "led": "ButtonTopCenter" }
 }
@@ -93,6 +101,8 @@ Turns an LED **on**.
 Turns an LED **off**.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "gpio.off",
   "args": { "led": "ButtonBottomLeft" }
 }
@@ -106,6 +116,8 @@ Turns an LED **off**.
 Makes an LED blink multiple times.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "gpio.blink",
   "args": {
     "count": 10,
@@ -125,6 +137,8 @@ Makes an LED blink multiple times.
 Publishes a message to an MQTT broker.
 ```json
 {
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
   "action": "mqtt.pub",
   "args": {
     "topic": "buttonboard/test",
