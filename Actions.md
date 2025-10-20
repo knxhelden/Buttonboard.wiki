@@ -24,6 +24,36 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
 - `url` *(string, required)* – URL to an MP3 file  
 - `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
 
+### `audio.pause`
+Pauses playback on a squeezebox player.
+```json
+{
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
+  "action": "audio.pause",
+  "args": { "player": "Player1" }
+}
+```
+**Arguments:**
+- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+
+### `audio.volume`
+Sets the playback volume on a squeezebox player.
+```json
+{
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
+  "action": "audio.volume",
+  "args": {
+    "player": "Player1",
+    "level": 35
+  }
+}
+```
+**Arguments:**
+- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+- `level` *(int, required)* - volume level in percent (0–100)
+
 ---
 
 ## 🎬 Video Actions
