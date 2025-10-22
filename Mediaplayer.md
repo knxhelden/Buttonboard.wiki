@@ -54,7 +54,7 @@ The script will:
 - Create & enable the systemd user service `vlc-kiosk.service` (autostart on desktop login)
 - Launch VLC in kiosk mode with HTTP control: `http://<PI-IP>:8080` → user: (empty), password: mediaplayer
 
-**Exiting VLC Kiosk Mode:** Open VLC HTTP control and press STOP button.
+*Exiting VLC Kiosk Mode: Open VLC HTTP control and press STOP button.*
 
 ### 🎞️ Add Media Files
 
