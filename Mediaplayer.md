@@ -51,8 +51,9 @@ The script will:
 
 - Create the media directory (default): `~/Videos/halloween`
 - Install **VLC**
-- Create & enable the systemd user service `vlc-kiosk.service` (autostart on desktop login)
-- Launch VLC in kiosk mode with HTTP control: `http://<PI-IP>:8080` → user: (empty), password: mediaplayer
+- Create & enable the **systemd user service** `vlc-kiosk.service` (autostart on desktop login)
+- Launch **VLC in kiosk mode** with HTTP control: `http://<PI-IP>:8080` → user: (empty), password: mediaplayer
+- Set up **Webmin** system administration tool (`https://[RASPBERRY-PI-IP]:10000`)
 
 🛑 **Stop VLC Kiosk Mode:** Open VLC HTTP control and press ***STOP*** button.
 
