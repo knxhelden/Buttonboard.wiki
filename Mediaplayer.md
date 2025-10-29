@@ -49,7 +49,8 @@ sudo bash install-mediaplayer.sh
 
 The script will:
 
-- Create the media directory (default): `~/Videos/halloween`
+- Create the video directory (default): `~/Videos`
+- Configure **Samba** shared folder for video directory: `\\<RASPBERRY-PI-IP>\Videos`
 - Install **VLC**
 - Create & enable the **systemd user service** `vlc-kiosk.service` (autostart on desktop login)
 - Launch **VLC in kiosk mode** with HTTP control: `http://<RASPBERRY-PI-IP>:8080` → user: (empty), password: mediaplayer
@@ -59,4 +60,4 @@ The script will:
 
 ### 🎞️ Add Media Files
 
-Place your video files in: `~/Videos/halloween`. Files are picked up on service start/restart (or after reboot).
+Place your video files in: `~/Videos`. Files are picked up on service start/restart (or after reboot).

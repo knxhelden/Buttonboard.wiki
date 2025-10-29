@@ -15,14 +15,15 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
   "atMs": 0,
   "action": "audio.play",
   "args": {
-    "url": "http://.../file.mp3",
-    "player": "Player1"
+    "player": "Player1",
+    "url": "http://example.local/media/intro.mp3"
   }
 }
 ```
 **Arguments:**
 - `url` *(string, required)* – URL to an MP3 file  
-- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+
 
 ### `audio.pause`
 Pauses playback on a squeezebox player.
@@ -31,11 +32,14 @@ Pauses playback on a squeezebox player.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "audio.pause",
-  "args": { "player": "Player1" }
+  "args": {
+    "player": "Player1",
+  }
 }
 ```
 **Arguments:**
-- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+- `paused` *(bool, optional, default=true)* – true pauses, false resumes.
 
 ### `audio.volume`
 Sets the playback volume on a squeezebox player.
@@ -51,7 +55,7 @@ Sets the playback volume on a squeezebox player.
 }
 ```
 **Arguments:**
-- `player` *(string, optional, default=`Player1`)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
+- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
 - `level` *(int, required)* - volume level in percent (0–100)
 
 ---
@@ -65,13 +69,12 @@ Skips to the next item in a VLC playlist.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "video.next",
-  "args": { "player": "VLC1" }
+  "args": { "player": "Mediaplayer1" }
 }
 ```
 **Arguments:**
 - `player` *(string, required)* – target VLC player. The player names are defined in **`appsettings.json`** in the `VLC` section.
 
----
 
 ### `video.pause`
 Pauses playback on a VLC player.
@@ -80,11 +83,30 @@ Pauses playback on a VLC player.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "video.pause",
-  "args": { "player": "VLC1" }
+  "args": { "player": "Mediaplayer1" }
 }
 ```
 **Arguments:**
-- `player` *(string, required)* – target VLC player  
+- `player` *(string, required)* – target VLC player
+
+
+### `video.playItem`
+Plays a specific playlist entry by its 1-based position (1 = first item).
+```json
+{
+  "name": "[ACTION DESCRIPTION]",
+  "atMs": 0,
+  "action": "video.playItem",
+  "args": {
+    "player": "Mediaplayer1",
+    "position": 1
+  }
+}
+```
+**Arguments:**
+
+- `player` *(string, required)* – target VLC player
+-  `position` *(int, required)* – playlist position (starts with 1)
 
 ---
 
@@ -125,7 +147,6 @@ Turns an LED **on**.
 **Arguments:**
 - `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
----
 
 ### `gpio.off`
 Turns an LED **off**.
@@ -140,7 +161,6 @@ Turns an LED **off**.
 **Arguments:**
 - `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
----
 
 ### `gpio.blink`
 Makes an LED blink multiple times.
