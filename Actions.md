@@ -24,6 +24,7 @@ Starts audio playback from a squeezebox player controlled via OpenHAB.
 - `url` *(string, required)* – URL to an MP3 file  
 - `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
 
+---
 
 ### `audio.pause`
 Pauses playback on a squeezebox player.
@@ -33,13 +34,15 @@ Pauses playback on a squeezebox player.
   "atMs": 0,
   "action": "audio.pause",
   "args": {
-    "player": "Player1",
+    "player": "Player1"
   }
 }
 ```
 **Arguments:**
 - `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
 - `paused` *(bool, optional, default=true)* – true pauses, false resumes.
+
+---
 
 ### `audio.volume`
 Sets the playback volume on a squeezebox player.
@@ -69,12 +72,15 @@ Skips to the next item in a VLC playlist.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "video.next",
-  "args": { "player": "Mediaplayer1" }
+  "args": {
+    "player": "Mediaplayer1"
+  }
 }
 ```
 **Arguments:**
 - `player` *(string, required)* – target VLC player. The player names are defined in **`appsettings.json`** in the `VLC` section.
 
+---
 
 ### `video.pause`
 Pauses playback on a VLC player.
@@ -83,12 +89,15 @@ Pauses playback on a VLC player.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "video.pause",
-  "args": { "player": "Mediaplayer1" }
+  "args": {
+    "player": "Mediaplayer1"
+  }
 }
 ```
 **Arguments:**
 - `player` *(string, required)* – target VLC player
 
+---
 
 ### `video.playItem`
 Plays a specific playlist entry by its 1-based position (1 = first item).
@@ -141,12 +150,15 @@ Turns an LED **on**.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "gpio.on",
-  "args": { "led": "ButtonTopCenter" }
+  "args": {
+    "led": "ButtonTopCenter"
+  }
 }
 ```
 **Arguments:**
 - `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
+---
 
 ### `gpio.off`
 Turns an LED **off**.
@@ -155,12 +167,15 @@ Turns an LED **off**.
   "name": "[ACTION DESCRIPTION]",
   "atMs": 0,
   "action": "gpio.off",
-  "args": { "led": "ButtonBottomLeft" }
+  "args": {
+    "led": "ButtonBottomLeft"
+  }
 }
 ```
 **Arguments:**
 - `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
 
+---
 
 ### `gpio.blink`
 Makes an LED blink multiple times.
