@@ -1,144 +1,115 @@
 # Configuration ⚙️
 
 Buttonboard uses a single configuration file named **`appsettings.json`**.  
-This file controls runtime behavior, service connections, and device mappings.  
+This file defines all runtime options, service connections, device mappings, and logging configuration.
 
 ---
 
-## 📄 File Location
-By default, `appsettings.json` is located in the Buttonboard root directory (e.g. `/opt/buttonboard/appsettings.json`).  
-You can edit this file to adjust your environment.
-
----
-
-## 🚦 Runtime Modes (Real vs. Simulated)
-
-Buttonboard can run against **real hardware/services** or in a **fully simulated** mode.
-
-### Switch:
-
-```json
-"Application": {
-  "OperationMode": "Simulated"
-}
-```
-- `Real` → real implementations (OpenHAB/VLC/MQTT/GPIO)
-- `Simulated` → mock/simulated implementations (e.g., `VlcPlayerClientMock`) so scenario run without devices
-
-### DI example (from Program.cs):
-
-```csharp
-services.AddByMode<IVlcPlayerClient, VlcPlayerClient, VlcPlayerClientMock>(sp =>
-{
-    var app = sp.GetRequiredService<ISettingsProvider>().Application;
-    return app.OperationMode == OperationMode.Simulated;
-});
-```
-
----
-
-## 🔑 Main Sections
+## 🔧 Configuration Sections
 
 ### `Application`
-General runtime options.
-```json
-"Application": {
-  "OperationMode": "Real",
-  "DisableSceneOrder": false,
-  "ScenarioAssetsFolder": "assets"
-}
-```
-- **`OperationMode`** *(Real | Simulated)* – choose real devices or mocks.
-- **`DisableSceneOrder`** *(bool)* – if `true`, disables stage progression inside `ScenarioRuntime`.
-  - Normal mode: Buttons 1→4 must be pressed in the exact order; each scene unlocks the next.
-  - DisableSceneOrder=true: Order is ignored. Any button press immediately triggers its scene (as long as no other scene is running).
-  - Useful for: **testing hardware**, **debugging scenes**, or **demo setups** without being forced through the sequence.
+Controls overall runtime behavior.
 
-- **`ScenarioAssetsFolder`** *(string)* – path to the folder containing your scenario asset JSON files.  
+| Key | Type | Description |
+|-----|------|--------------|
+| `OperationMode` | `"Real"` \| `"Simulated"` | Chooses between real device drivers and mock implementations. |
+| `DisableSceneOrder` | `bool` | If true, allows any scene to be triggered at any time (ignores stage order). Useful for testing or demos. |
+| `ScenarioAssetsFolder` | `string` | Path to the folder containing your `.scene` DSL files. Default: `assets`. |
+
+---
+
+### `Serilog`
+Defines logging output and verbosity.
+
+- **Multiple sinks**: console + structured `.clef` logs + live `.log` tail file.  
+- Logs are stored under `/opt/buttonboard/logs/`.  
+- The file `live.log` is consumed by Frontail for real-time monitoring.
+
+---
+
+### `Scenario`
+Describes scene and setup mapping for button triggers.
+
+| Key | Description |
+|-----|--------------|
+| `Setup.Key` | The DSL file key used for system setup (`setup.scene`). |
+| `Scenes` | List of scenes mapped to physical buttons and stages. |
+
+Example:
+```json
+"Scenes": [
+  { "Key": "scene1", "TriggerButton": "TopCenter", "RequiredStage": 0 },
+  { "Key": "scene2", "TriggerButton": "BottomLeft", "RequiredStage": 1 }
+]
+```
 
 ---
 
 ### `OpenHAB`
-Connection settings for **OpenHAB** (used to control audio players, etc.).
+Connection settings for the OpenHAB REST API, used primarily for audio player control.
+
+| Key | Type | Description |
+|-----|------|--------------|
+| `BaseUri` | `string` | OpenHAB REST base URL (e.g., `http://192.168.20.20:8080/rest/`). |
+
+---
+
+### `Lyrion`
+Controls **Lyrion / Squeezebox** players for audio playback.
+
+| Key | Type | Description |
+|-----|------|--------------|
+| `BaseUri` | `string` | Base address of the Lyrion server (e.g. `tcp://192.168.20.28:9090`). |
+| `Username` / `Password` | `string` | Optional credentials for secured servers. |
+| `Players` | `object` | Dictionary of player names and MAC addresses. |
+
+Example:
 ```json
-"OpenHAB": {
-  "BaseUri": "http://localhost:8080",
-  "Audio": {
-    "Players": [
-      {
-        "Name": "Player1",
-        "Volume": 50,
-        "StreamItem": "OU_Garage_Audio_H1_Stream",
-        "VolumeItem": "OU_Garage_Audio_H1_Volume",
-        "ControlItem": "OU_Garage_Audio_H1_Control"
-      }
-    ]
-  }
+"Lyrion": {
+  "BaseUri": "tcp://192.168.20.28:9090",
+  "Players": { "Halloween1": "b8:27:eb:75:e2:fa" }
 }
 ```
-- **`BaseUri`** *(string, required)* – OpenHAB REST API base URL.  
-- **`Audio.Players`** *(list)* – configured audio devices.  
-  - **`Name`** *(string, required)* – logical name used in scenes.  
-  - **`Volume`** *(int, optional)* – default volume.  
-  - **`StreamItem`** *(string, required)* – OpenHAB item for streaming.  
-  - **`VolumeItem`** *(string, required)* – OpenHAB item for volume control.  
-  - **`ControlItem`** *(string, required)* – OpenHAB item for playback control.  
 
 ---
 
 ### `VLC`
-Configuration of VLC video players.
+Configuration of VLC players (used for video output).
+
+| Key | Type | Description |
+|-----|------|--------------|
+| `Devices` | `object` | Dictionary of VLC devices accessible via HTTP API. |
+
+Example:
 ```json
-"VLC": {
-  "Players": [
-    {
-      "Name": "VLC1",
-      "Host": "127.0.0.1",
-      "Port": 8089,
-      "Password": "vlcpass"
-    }
-  ]
+"Videoplayer1": {
+  "BaseUri": "http://videoplayer1:8080/",
+  "Password": "videoplayer"
 }
 ```
-- **`Players`** *(list)* – VLC instances accessible via remote control API.  
-  - **`Name`** *(string, required)* – logical name used in scenes.  
-  - **`Host`** *(string, required)* – IP/hostname of the VLC server.  
-  - **`Port`** *(int, optional, default=8089)* – telnet/RC port.  
-  - **`Password`** *(string, optional)* – authentication password (if configured).  
 
 ---
 
-### `MQTT`
+### `Mqtt`
+Defines the connection and registered MQTT devices.
 
-Configuration for MQTT messaging.
+| Key | Description |
+|-----|--------------|
+| `Server` | MQTT broker host |
+| `Port` | Broker port (default 1883) |
+| `Username` / `Password` | Broker authentication credentials |
+| `WillTopic` | Topic used for LWT (Last Will & Testament) messages |
+| `OnlineTopic` | Topic to announce Buttonboard's status |
+| `Devices` | Array of known devices with startup reset commands |
+
+Example Device:
 ```json
-"MQTT": {
-  "Host": "localhost",
-  "Port": 1883,
-  "Username": "user",
-  "Password": "secret"
+{
+  "Name": "Beacon 1",
+  "Topic": "cmnd/bremus/entertainment/beaconcontroller1/POWER1",
+  "Reset": "OFF"
 }
 ```
-- **`Host`** *(string, required)* – MQTT broker host.
-- **`Port`** *(int, optional, default=1883)* – MQTT broker port.
-- **`Username`** *(string, optional)* – authentication username.
-- **`Password`** *(string, optional)* – authentication password.
 
-#### Device Reset
-
-Each MQTT device can define a reset payload that is automatically sent when the application starts or when a scenario finishes running.
-
-```json
-"Devices": [
-  {
-    "Name": "Fog Machine 1",
-    "Topic": "cmnd/bremus/entertainment/fogmachine1/POWER",
-    "Reset": "OFF"
-  }
-]
-```
-
-- **`Topic`** – MQTT command topic (e.g. Tasmota **`cmnd/.../POWER`**).
-- **`Reset`** – payload sent during startup or reset (e.g. **`OFF`** to ensure all devices start in a safe state).
-
-This ensures all MQTT-controlled devices return to a defined state before any scene execution begins or a scenario was aborted.
+Each listed device receives its **`Reset`** payload automatically when the app starts or a scene finishes —  
+ensuring all hardware returns to a defined, safe state.
