@@ -1,65 +1,57 @@
 # Actions ⚡
 
 Actions define what Buttonboard should **do** at a given time during a scene.  
-They are referenced in each scene step with the **`action`** property.  
+They are referenced directly in each DSL scene step with the **`<action>`** keyword.
+
+All actions follow the pattern:
+
+```
+<time> <action> [target] [key=value ...]
+```
+
+Each action type may have specific arguments.  
+Values with spaces must be quoted.
 
 ---
 
 ## 🎵 Audio Actions
 
 ### `audio.play`
-Starts audio playback from a squeezebox player controlled via OpenHAB.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "audio.play",
-  "args": {
-    "player": "Player1",
-    "url": "http://example.local/media/intro.mp3"
-  }
-}
+Starts audio playback from a Squeezelite player controlled via Lyrion Music Server.
+
+```text
+00:00 audio.play player=Player1 url="http://example.local/media/intro.mp3"
 ```
+
 **Arguments:**
+- `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `url` *(string, required)* – URL to an MP3 file  
-- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
 
 ---
 
 ### `audio.pause`
-Pauses playback on a squeezebox player.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "audio.pause",
-  "args": {
-    "player": "Player1"
-  }
-}
+Pauses playback on a Squeezelite player.
+
+```text
+10:00 audio.pause player=Player1
 ```
+
 **Arguments:**
-- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
-- `paused` *(bool, optional, default=true)* – true pauses, false resumes.
+- `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
+- `paused` *(bool, optional, default=true)* – true pauses, false resumes
 
 ---
 
 ### `audio.volume`
-Sets the playback volume on a squeezebox player.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "audio.volume",
-  "args": {
-    "player": "Player1",
-    "level": 35
-  }
-}
+Sets the playback volume on a Squeezelite player.
+
+```text
+00:05 audio.volume player=Player1 level=35
 ```
+
 **Arguments:**
-- `player` *(string, required)* – target audio player. The player names are defined in **`appsettings.json`** in the `OpenHAB → Audio → Players` section.
-- `level` *(int, required)* - volume level in percent (0–100)
+- `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`) 
+- `level` *(int, required)* – volume level in percent (0–100)
 
 ---
 
@@ -67,61 +59,44 @@ Sets the playback volume on a squeezebox player.
 
 ### `video.next`
 Skips to the next item in a VLC playlist.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "video.next",
-  "args": {
-    "player": "Mediaplayer1"
-  }
-}
+
+```text
+00:00 video.next player=Mediaplayer1
 ```
+
 **Arguments:**
-- `player` *(string, required)* – target VLC player. The player names are defined in **`appsettings.json`** in the `VLC` section.
+- `player` *(string, required)* – target VLC player (defined in `appsettings.json` → `VLC → Devices`)
 
 ---
 
 ### `video.pause`
 Pauses playback on a VLC player.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "video.pause",
-  "args": {
-    "player": "Mediaplayer1"
-  }
-}
+
+```text
+00:10 video.pause player=Mediaplayer1
 ```
+
 **Arguments:**
-- `player` *(string, required)* – target VLC player
+- `player` *(string, required)* – target VLC player (defined in `appsettings.json` → `VLC → Devices`)
 
 ---
 
 ### `video.playItem`
 Plays a specific playlist entry by its 1-based position (1 = first item).
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "video.playItem",
-  "args": {
-    "player": "Mediaplayer1",
-    "position": 1
-  }
-}
-```
-**Arguments:**
 
-- `player` *(string, required)* – target VLC player
--  `position` *(int, required)* – playlist position (starts with 1)
+```text
+00:00 video.playItem player=Mediaplayer1 position=1
+```
+
+**Arguments:**
+- `player` *(string, required)* – target VLC player (defined in `appsettings.json` → `VLC → Devices`)
+- `position` *(int, required)* – playlist position (starts with 1)
 
 ---
 
 ## 💡 GPIO Actions
 
-### 💡 Available LED ID's
+### 💡 Available LED IDs
 
 | Logical Name           | GPIO Pin | Group       | Description                    |
 | ---------------------- | -------- | ----------- | ------------------------------ |
@@ -145,52 +120,38 @@ Plays a specific playlist entry by its 1-based position (1 = first item).
 
 ### `gpio.on`
 Turns an LED **on**.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "gpio.on",
-  "args": {
-    "led": "ButtonTopCenter"
-  }
-}
+
+```text
+00:00 gpio.on led=ButtonTopCenter
 ```
+
 **Arguments:**
-- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
+- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)
 
 ---
 
 ### `gpio.off`
 Turns an LED **off**.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "gpio.off",
-  "args": {
-    "led": "ButtonBottomLeft"
-  }
-}
+
+```text
+00:00 gpio.off led=ButtonBottomLeft
 ```
+
 **Arguments:**
-- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)  
+- `led` *(string, required)* – logical LED name (e.g., `ButtonTopCenter`, `ButtonBottomLeft`)
 
 ---
 
 ### `gpio.blink`
+***DAS STIMMT NICHT***
 Makes an LED blink multiple times.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "gpio.blink",
-  "args": {
-    "count": 10,
-    "intervalMs": 150
-  }
-}
+
+```text
+00:00 gpio.blink led=ButtonBottomCenter count=10 intervalMs=150
 ```
+
 **Arguments:**
+- `led` *(string, required)* – logical LED name  
 - `count` *(int, optional, default=5)* – number of repetitions  
 - `intervalMs` *(int, optional, default=100)* – interval between on/off in ms  
 
@@ -199,18 +160,12 @@ Makes an LED blink multiple times.
 ## 📡 MQTT Actions
 
 ### `mqtt.pub`
-Publishes a message to an MQTT broker.
-```json
-{
-  "name": "[ACTION DESCRIPTION]",
-  "atMs": 0,
-  "action": "mqtt.pub",
-  "args": {
-    "topic": "buttonboard/test",
-    "payload": "ON"
-  }
-}
+Publishes a message to an MQTT broker. The broker is defined in the `appsettings.json` → `Mqtt`.
+
+```text
+00:00 mqtt.pub topic=buttonboard/test payload=ON
 ```
+
 **Arguments:**
 - `topic` *(string, required)* – MQTT topic  
-- `payload` *(string, optional, default=`ON`)* – message content  
+- `payload` *(string, optional, default=ON)* – message content  
