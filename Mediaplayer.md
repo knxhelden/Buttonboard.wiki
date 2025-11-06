@@ -14,7 +14,7 @@ Key features:
 ## 🔧 Hardware
 
 - Raspberry Pi (HDMI display attached)
-- Raspberry Pi OS (Desktop), 64-bit (Bookworm or newer)
+- Raspberry Pi OS (Desktop), 64-bit (Trixie or newer)
 - microSD card (≥16 GB recommended)
 
 ---
