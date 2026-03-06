@@ -113,8 +113,8 @@ Plays a specific playlist entry by its 1-based position (1 = first item).
 | **ButtonBottomLeft**   | 9        | Button LEDs | Bottom left button backlight   |
 | **ButtonBottomCenter** | 26       | Button LEDs | Bottom center button backlight |
 | **ButtonBottomRight**  | 10       | Button LEDs | Bottom right button backlight  |
-| **SystemYellow**       | 17       | System      | System warning indicator       |
-| **SystemGreen**        | 18       | System      | System OK indicator            |
+| **SystemYellow**       | 17       | System      | System scenario indicator      |
+| **SystemRed**          | 18       | System      | System error indicator         |
 
 ---
 
