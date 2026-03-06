@@ -5,7 +5,7 @@ They are referenced directly in each DSL scene step with the **`<action>`** keyw
 
 All actions follow the pattern:
 
-```
+```text
 <time> <action> [target] [key=value ...]
 ```
 
@@ -154,6 +154,103 @@ Makes an LED blink multiple times.
 - `led` *(string, required)* – logical LED name  
 - `count` *(int, optional, default=5)* – number of repetitions  
 - `intervalMs` *(int, optional, default=100)* – interval between on/off in ms  
+
+---
+
+## 📺 LCD Actions
+
+LCD actions control the connected character display.  
+They can clear the display, write text at the current or a specific cursor position, or render one or two aligned lines.
+
+Supported alignment values are:
+- `left`
+- `center` / `centre`
+- `right`
+
+---
+
+### `lcd.clear`
+Clears the entire LCD display.
+
+```text
+00:00 lcd.clear
+```
+
+**Arguments:**
+- none
+
+---
+
+### `lcd.write`
+Writes text to the LCD at the current cursor position.  
+Optionally, a cursor position can be set before writing.
+
+```text
+00:00 lcd.write text="Hello World"
+```
+
+With explicit cursor position:
+
+```text
+00:00 lcd.write row=1 column=3 text="Hello"
+```
+
+**Arguments:**
+- `text` *(string, required)* – text to write
+- `row` *(int, optional)* – target row index
+- `column` *(int, optional)* – target column index
+
+**Notes:**
+- If `row` or `column` is provided, the cursor is moved before writing.
+- If neither is provided, writing starts at the current cursor position.
+- Missing `row` or `column` values default internally to `0` when cursor positioning is used.
+
+---
+
+### `lcd.line`
+Writes text to a specific LCD row using optional alignment.
+
+```text
+00:00 lcd.line row=0 text="System Ready"
+```
+
+Centered text:
+
+```text
+00:00 lcd.line row=1 text="WELCOME" align=center
+```
+
+Right-aligned text without clearing the row first:
+
+```text
+00:00 lcd.line row=1 text="OK" align=right clearRow=false
+```
+
+**Arguments:**
+- `row` *(int, required)* – target row index
+- `text` *(string, required)* – text to display
+- `align` *(string, optional, default=`left`)* – text alignment: `left`, `center` / `centre`, or `right`
+- `clearRow` *(bool, optional, default=`true`)* – whether the row should be cleared before writing
+
+---
+
+### `lcd.lines`
+Writes two lines to the LCD at once using a shared alignment.
+
+```text
+00:00 lcd.lines line1="Halloween Mode" line2="Starting..." align=center
+```
+
+Single-line usage with empty second line:
+
+```text
+00:00 lcd.lines line1="Ready"
+```
+
+**Arguments:**
+- `line1` *(string, required)* – text for the first line
+- `line2` *(string, optional, default=`""`)* – text for the second line
+- `align` *(string, optional, default=`left`)* – text alignment: `left`, `center` / `centre`, or `right`
 
 ---
 
