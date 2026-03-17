@@ -27,7 +27,7 @@ Starts audio playback from a Squeezelite player controlled via Lyrion Music Serv
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `url` *(string, required)* – URL to an MP3 file
 
----
+
 
 ### `audio.pause`
 Pauses or resumes playback on a Squeezelite player.
@@ -40,7 +40,7 @@ Pauses or resumes playback on a Squeezelite player.
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `paused` *(bool, optional, default=true)* – `true` pauses, `false` resumes
 
----
+
 
 ### `audio.volume`
 Sets the playback volume on a Squeezelite player.
@@ -53,7 +53,7 @@ Sets the playback volume on a Squeezelite player.
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `level` *(int, required)* – volume level in percent (`0–100`)
 
----
+
 
 ## 🎬 Video Actions
 
