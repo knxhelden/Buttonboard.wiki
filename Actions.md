@@ -27,7 +27,7 @@ Starts audio playback from a Squeezelite player controlled via Lyrion Music Serv
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `url` *(string, required)* – URL to an MP3 file
 
-
+---
 
 ### `audio.pause`
 Pauses or resumes playback on a Squeezelite player.
@@ -40,7 +40,7 @@ Pauses or resumes playback on a Squeezelite player.
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `paused` *(bool, optional, default=true)* – `true` pauses, `false` resumes
 
-
+---
 
 ### `audio.volume`
 Sets the playback volume on a Squeezelite player.
@@ -52,7 +52,6 @@ Sets the playback volume on a Squeezelite player.
 **Arguments:**
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
 - `level` *(int, required)* – volume level in percent (`0–100`)
-
 
 
 ## 🎬 Video Actions
@@ -92,7 +91,6 @@ Plays a specific playlist entry by its 1-based position (`1 = first item`).
 - `player` *(string, required)* – target VLC player (defined in `appsettings.json` → `VLC → Devices`)
 - `position` *(int, required)* – playlist position (starts with `1`)
 
----
 
 ## 💡 GPIO Actions
 
@@ -156,7 +154,6 @@ Blinks **all configured LEDs** multiple times.
 **Note:**
 - `gpio.blink` does **not** use a `led` argument. It currently blinks all LEDs.
 
----
 
 ## 📺 LCD Actions
 
@@ -265,7 +262,6 @@ Enables or disables the LCD backlight.
 **Arguments:**
 - `enabled` *(bool, required)* – `true` to enable backlight, `false` to disable
 
----
 
 ## 📡 MQTT Actions
 
