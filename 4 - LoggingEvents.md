@@ -8,6 +8,7 @@ Example:
 public static readonly EventId LoaderStarted = new(1000, nameof(LoaderStarted));
 ```
 
+---
 
 ## Event ID Structure
 
