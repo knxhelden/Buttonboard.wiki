@@ -93,7 +93,7 @@ Plays a specific playlist entry by its 1-based position (`1 = first item`).
 
 ## 💡 GPIO Actions
 
-### 💡 Available LED IDs
+### Available LED IDs
 
 | Logical Name           | GPIO Pin | Group       | Description                    |
 | ---------------------- | -------- | ----------- | ------------------------------ |
