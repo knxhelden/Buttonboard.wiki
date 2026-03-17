@@ -11,6 +11,7 @@ There are also two runtime kinds of assets:
 - **Setup asset** → file key equals `Scenario:Setup:Key` (default `setup`)
 - **Scene assets** → all other files
 
+---
 
 ## Scene DSL Format
 

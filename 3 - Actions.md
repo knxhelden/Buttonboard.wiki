@@ -12,6 +12,7 @@ All actions follow the pattern:
 Each action type may have specific arguments.  
 Values with spaces must be quoted.
 
+---
 
 ## 🎵 Audio Actions
 

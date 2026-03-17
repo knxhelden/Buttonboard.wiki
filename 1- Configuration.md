@@ -3,6 +3,7 @@
 Buttonboard uses a central configuration file named **`appsettings.json`**.  
 It defines runtime behavior, integrations, device mappings, display settings, and logging.
 
+---
 
 ## Configuration Sections
 
