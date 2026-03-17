@@ -25,12 +25,12 @@ Starts audio playback from a Squeezelite player controlled via Lyrion Music Serv
 
 **Arguments:**
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
-- `url` *(string, required)* – URL to an MP3 file  
+- `url` *(string, required)* – URL to an MP3 file
 
 ---
 
 ### `audio.pause`
-Pauses playback on a Squeezelite player.
+Pauses or resumes playback on a Squeezelite player.
 
 ```text
 10:00 audio.pause player=Player1
@@ -38,7 +38,7 @@ Pauses playback on a Squeezelite player.
 
 **Arguments:**
 - `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
-- `paused` *(bool, optional, default=true)* – true pauses, false resumes
+- `paused` *(bool, optional, default=true)* – `true` pauses, `false` resumes
 
 ---
 
@@ -50,8 +50,8 @@ Sets the playback volume on a Squeezelite player.
 ```
 
 **Arguments:**
-- `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`) 
-- `level` *(int, required)* – volume level in percent (0–100)
+- `player` *(string, required)* – target audio player (defined in `appsettings.json` → `Lyrion → Players`)
+- `level` *(int, required)* – volume level in percent (`0–100`)
 
 ---
 
@@ -70,7 +70,7 @@ Skips to the next item in a VLC playlist.
 ---
 
 ### `video.pause`
-Pauses playback on a VLC player.
+Toggles pause/resume on a VLC player.
 
 ```text
 00:10 video.pause player=Mediaplayer1
@@ -82,7 +82,7 @@ Pauses playback on a VLC player.
 ---
 
 ### `video.playItem`
-Plays a specific playlist entry by its 1-based position (1 = first item).
+Plays a specific playlist entry by its 1-based position (`1 = first item`).
 
 ```text
 00:00 video.playItem player=Mediaplayer1 position=1
@@ -90,7 +90,7 @@ Plays a specific playlist entry by its 1-based position (1 = first item).
 
 **Arguments:**
 - `player` *(string, required)* – target VLC player (defined in `appsettings.json` → `VLC → Devices`)
-- `position` *(int, required)* – playlist position (starts with 1)
+- `position` *(int, required)* – playlist position (starts with `1`)
 
 ---
 
@@ -143,24 +143,25 @@ Turns an LED **off**.
 ---
 
 ### `gpio.blink`
-***DAS STIMMT NICHT***
-Makes an LED blink multiple times.
+Blinks **all configured LEDs** multiple times.
 
 ```text
-00:00 gpio.blink led=ButtonBottomCenter count=10 intervalMs=150
+00:00 gpio.blink count=3 intervalMs=100
 ```
 
 **Arguments:**
-- `led` *(string, required)* – logical LED name  
-- `count` *(int, optional, default=5)* – number of repetitions  
-- `intervalMs` *(int, optional, default=100)* – interval between on/off in ms  
+- `count` *(int, optional, default=3)* – number of blink cycles
+- `intervalMs` *(int, optional, default=100)* – on/off interval in milliseconds
+
+**Note:**
+- `gpio.blink` does **not** use a `led` argument. It currently blinks all LEDs.
 
 ---
 
 ## 📺 LCD Actions
 
 LCD actions control the connected character display.  
-They can clear the display, write text at the current or a specific cursor position, or render one or two aligned lines.
+They can clear the display, write text at the current or a specific cursor position, render one or two aligned lines, and control the backlight.
 
 Supported alignment values are:
 - `left`
@@ -254,15 +255,27 @@ Single-line usage with empty second line:
 
 ---
 
+### `lcd.backlight`
+Enables or disables the LCD backlight.
+
+```text
+00:00 lcd.backlight enabled=true
+```
+
+**Arguments:**
+- `enabled` *(bool, required)* – `true` to enable backlight, `false` to disable
+
+---
+
 ## 📡 MQTT Actions
 
 ### `mqtt.pub`
-Publishes a message to an MQTT broker. The broker is defined in the `appsettings.json` → `Mqtt`.
+Publishes a message to an MQTT broker. The broker is defined in `appsettings.json` → `Mqtt`.
 
 ```text
 00:00 mqtt.pub topic=buttonboard/test payload=ON
 ```
 
 **Arguments:**
-- `topic` *(string, required)* – MQTT topic  
-- `payload` *(string, optional, default=ON)* – message content  
+- `topic` *(string, required)* – MQTT topic
+- `payload` *(string, optional, default=`ON`)* – message content
